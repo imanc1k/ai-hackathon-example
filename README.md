@@ -2,8 +2,8 @@
 
 Решение команды Қадам для хакатона «AI for Education». Репетитор получает задачу, верный ответ и ответ ученика. Он возвращает диагноз ошибки, 2–4 шага к решению и проверочный вопрос и не называет верный ответ. Всё работает в одном Docker-образе на CPU без сети: llama.cpp из базового образа организаторов, дообученная Qwen3.5-0.8B и веб-приложение с тестами, учебником и чатом.
 
-- Kaggle-ноутбук дообучения: **ССЫЛКА_НА_KAGGLE**
-- Модель `model.gguf`: **ССЫЛКА_НА_РЕЛИЗ**
+- Kaggle-ноутбук дообучения: https://www.kaggle.com/code/imanalishka/imanc1k
+- Модель `model.gguf`: https://github.com/imanc1k/ai-hackathon-example/releases/tag/v1
 - Отчёт бенча: [BENCH_REPORT.md](BENCH_REPORT.md)
 - Отчёт об ИИ-инструментах: [AI_TOOLS.md](AI_TOOLS.md)
 
