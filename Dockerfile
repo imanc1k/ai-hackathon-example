@@ -8,6 +8,7 @@ COPY data/train.csv ./data/train.csv
 COPY fonts/ ./fonts/
 COPY videos/ ./videos/
 COPY docker/start.sh /qadam/start.sh
+COPY docker/lookup-static.bin docker/lookup-dynamic.bin /qadam/lookup/
 COPY models/ /qadam/models/
 ENV QADAM_ENGINE=llama QADAM_HOST=0.0.0.0 QADAM_PORT=8000
 EXPOSE 8000
