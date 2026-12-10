@@ -41,7 +41,7 @@ export function userText(language, subject, task, correctAnswer, studentAnswer, 
 }
 
 // Same layout as Python's json.dumps(..., ensure_ascii=False) in the training data.
-function answerJson(row) {
+export function answerJson(row) {
   const quote = (value) => JSON.stringify(value);
   const hints = row.ref_hints.split(/\s+\|\s+/u).map((step) => step.trim()).filter(Boolean);
   return `{"diagnosis": ${quote(row.ref_diagnosis.trim())}, "hint_steps": [${hints.map(quote).join(", ")}], ` +

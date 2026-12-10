@@ -518,13 +518,17 @@ const server = createServer({ requestTimeout: 70000, headersTimeout: 10000 }, as
       const signal = AbortSignal.any([AbortSignal.timeout(llama ? 27000 : 57500), disconnected.signal]);
       const reply = async (retry) => {
         const info = {};
-        const text = plainText(await generate(coachMessages(input, retry), signal, null, undefined, {}, info));
+        const sampling = retry ? { temperature: 0.7, seed: 11 } : {};
+        const text = plainText(await generate(coachMessages(input, retry), signal, null, undefined, sampling, info));
         const answer = info.cut ? completeSentences(text) : text.trim();
         return answer.length > 800 ? completeSentences(answer.slice(0, 800)) : answer;
       };
+      // The fine-tuned model is strongest at /tutor; on open chat questions it sometimes slips into other
+      // scripts or the other language. Such a reply gets one more sampled attempt and is never shown as is.
+      const garbled = (text) => /[^\p{Script=Cyrillic}\p{Script=Latin}\p{Script=Greek}\p{Script=Common}\p{Script=Inherited}]/u.test(text);
       let hint = await reply(false);
-      if (revealsResult(input, hint)) hint = await reply(true);
-      if (!hint || hint.length > 800 || !/\p{Script=Cyrillic}/u.test(hint)) throw httpError(502, "invalid_model_reply");
+      if (revealsResult(input, hint) || garbled(hint) || !languageOk(hint, input.language)) hint = await reply(true);
+      if (!hint || hint.length > 800 || !/\p{Script=Cyrillic}/u.test(hint) || garbled(hint)) throw httpError(502, "invalid_model_reply");
       if (revealsResult(input, hint)) throw httpError(422, "possible_answer");
       sendJson(response, 200, { hint }, { "X-Qadam-Source": "model" });
       return;
